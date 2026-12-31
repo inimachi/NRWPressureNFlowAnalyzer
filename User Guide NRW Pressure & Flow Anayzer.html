@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NRW Pressure & Flow Analyzer V2 — User Manual</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body {
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    color: #1e293b;
+    line-height: 1.6;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background: #fff;
+  }
+  h1 {
+    font-size: 28px;
+    color: #0369a1;
+    border-bottom: 4px solid #0284c7;
+    padding-bottom: 10px;
+    margin-top: 40px;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 20px;
+    color: #0c4a6e;
+    margin-top: 30px;
+    border-bottom: 1px solid #bae6fd;
+    padding-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 16px;
+    color: #075985;
+    margin-top: 20px;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 14px;
+    color: #0369a1;
+    margin-top: 16px;
+  }
+  p { margin: 8px 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 13px;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #e0f2fe;
+    color: #0c4a6e;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 90%;
+    color: #be185d;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+    page-break-inside: avoid;
+  }
+  blockquote {
+    border-left: 4px solid #0ea5e9;
+    background: #f0f9ff;
+    padding: 10px 16px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+    color: #0c4a6e;
+  }
+  blockquote p { margin: 4px 0; }
+  hr {
+    border: none;
+    border-top: 2px dashed #cbd5e1;
+    margin: 30px 0;
+  }
+  .cover {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(135deg, #0284c7, #0891b2);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 30px;
+  }
+  .cover h1 {
+    color: white;
+    border: none;
+    font-size: 32px;
+    margin: 0 0 12px;
+  }
+  .cover p { font-size: 16px; margin: 4px 0; opacity: 0.95; }
+  .cover .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin-top: 16px;
+    font-weight: 600;
+  }
+  .toc {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .toc h3 { margin-top: 0; color: #0369a1; }
+  .toc ol { padding-left: 20px; }
+  .toc a { color: #0284c7; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .callout {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .callout.tip { background: #ecfdf5; border-left: 4px solid #10b981; color: #065f46; }
+  .callout.warn { background: #fffbeb; border-left: 4px solid #f59e0b; color: #78350f; }
+  .callout.info { background: #eff6ff; border-left: 4px solid #3b82f6; color: #1e3a8a; }
+  .callout strong { font-weight: 600; }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li::before { content: "☐ "; color: #0284c7; font-weight: bold; margin-right: 6px; }
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 40px;
+    padding-top: 16px;
+  }
+  @media print {
+    body { padding: 0; max-width: 100%; }
+    .cover { page-break-after: always; }
+    h1, h2, h3 { page-break-after: avoid; }
+    table, pre, blockquote { page-break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <h1>NRW Pressure & Flow Analyzer</h1>
+  <p>User Manual — Version 2.0</p>
+  <p>Perbadanan Bekalan Air Pulau Pinang</p>
+  <p style="margin-top: 20px;">Pressure Analysis & Minimum Night Flow</p>
+  <div class="badge">FOR INTERNAL USE</div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="toc">
+  <h3>📑 Table of Contents</h3>
+  <ol>
+    <li><a href="#s1">What This Tool Does</a></li>
+    <li><a href="#s2">Getting Started</a></li>
+    <li><a href="#s3">Loading Your Data</a></li>
+    <li><a href="#s4">Configuring Sites & Channels</a></li>
+    <li><a href="#s5">Setting Up Analysis Rules</a></li>
+    <li><a href="#s6">Reading the Dashboard</a></li>
+    <li><a href="#s7">Working with the Chart</a></li>
+    <li><a href="#s8">Interpreting the Results</a></li>
+    <li><a href="#s9">Exporting Reports</a></li>
+    <li><a href="#s10">Saving & Loading Your Setup</a></li>
+    <li><a href="#s11">Tips & Common Issues</a></li>
+    <li><a href="#s12">Glossary of Terms</a></li>
+  </ol>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<h1 id="s1">1. What This Tool Does</h1>
+<p>The <strong>NRW Pressure & Flow Analyzer V2</strong> is a browser-based tool that helps the PBAPP NRW team:</p>
+<ul>
+  <li><strong>Analyze pressure and flow telemetry</strong> from multiple DMA sites</li>
+  <li><strong>Calculate Minimum Night Flow (MNF)</strong> to estimate water losses</li>
+  <li><strong>Detect anomalies</strong> like zero-drops, meter failures, and pipe bursts</li>
+  <li><strong>Estimate NRW Loss</strong> in m³/day per station</li>
+  <li><strong>Compare multiple stations</strong> side-by-side</li>
+  <li><strong>Export reports</strong> to Excel for further processing</li>
+</ul>
+<div class="callout warn">
+  <div><strong>⚠️ Important:</strong> This tool runs entirely in your web browser. Your data <strong>never leaves your computer</strong> — nothing is uploaded to any server. This means it's safe for internal PBAPP data.</div>
+</div>
+
+<!-- ============ SECTION 2 ============ -->
+<h1 id="s2">2. Getting Started</h1>
+
+<h2>2.1 System Requirements</h2>
+<ul>
+  <li>A modern web browser: <strong>Chrome, Edge, or Firefox</strong> (recommended)</li>
+  <li>Internet connection (only for loading the app; not needed for analysis)</li>
+  <li>Data file in <strong>CSV, XLSX, or XLS</strong> format</li>
+</ul>
+
+<h2>2.2 Opening the Tool</h2>
+<ol>
+  <li>Locate the file: <code>NRW Pressure & Flow Analyzer V2.html</code></li>
+  <li><strong>Double-click</strong> to open in your default browser</li>
+  <li>You should see the PBAPP-branded dashboard with a <strong>sample dataset already loaded</strong></li>
+</ol>
+<div class="callout tip"><div><strong>💡 Tip:</strong> Bookmark the file in your browser for quick access.</div></div>
+
+<h2>2.3 First Look — Layout Overview</h2>
+<pre>
+┌─────────────────────────────────────────────────────┐
+│  [Header] Title + Buttons (Save/Load/Sample/Clear)  │
+├─────────────────────────────────────────────────────┤
+│  [Info Banner] PBAPP Hydraulic Standards            │
+├─────────────────────────────────────────────────────┤
+│  [Data Ingestion] Upload CSV or Paste Text          │
+├─────────────────────────────────────────────────────┤
+│  [Controls] Site, MNF Window, Bounds, etc.          │
+├─────────────────────────────────────────────────────┤
+│  [Station Tabs] uniqueID_1 | uniqueID_2 | uniqueID_3│
+├─────────────────────────────────────────────────────┤
+│  [KPI Cards] 5 boxes with key metrics               │
+├─────────────────────────────────────────────────────┤
+│  [Executive Overview] All-site comparison           │
+├─────────────────────────────────────────────────────┤
+│  [Chart] Pressure/Flow time-series                  │
+├─────────────────────────────────────────────────────┤
+│  [Anomaly Log] List of detected issues              │
+├─────────────────────────────────────────────────────┤
+│  [Summary Table] Detailed 1-row-per-month view      │
+└─────────────────────────────────────────────────────┘
+</pre>
+
+<!-- ============ SECTION 3 ============ -->
+<h1 id="s3">3. Loading Your Data</h1>
+<p>You have <strong>3 ways</strong> to load data into the tool.</p>
+
+<h2>Option A: Load the Built-in Sample Data</h2>
+<p>Recommended for first-time users.</p>
+<ol>
+  <li>Click the <strong>"Load Sample/Test Data"</strong> button in the top-right header</li>
+  <li>The tool loads <strong>9 months of simulated telemetry</strong> from 3 sites</li>
+</ol>
+
+<h2>Option B: Upload Your Own File</h2>
+<ol>
+  <li>Click <strong>"File Upload"</strong> tab</li>
+  <li><strong>Click the dashed box</strong> OR <strong>drag-and-drop</strong> your file</li>
+  <li>The tool auto-detects the timestamp column and identifies channels</li>
+</ol>
+
+<h4>Required Data Format</h4>
+<table>
+  <thead><tr><th>Time Stamp</th><th>uniqueID_1 (PRESSURE)</th><th>uniqueID_2 (FLOW)</th><th>uniqueID_3 (PRESSURE)</th></tr></thead>
+  <tbody>
+    <tr><td>2026-01-01 00:00:00</td><td>19.2</td><td>42.5</td><td>16.5</td></tr>
+    <tr><td>2026-01-01 00:15:00</td><td>19.1</td><td>41.8</td><td>16.4</td></tr>
+    <tr><td>2026-01-01 00:30:00</td><td>18.9</td><td>40.2</td><td>16.3</td></tr>
+  </tbody>
+</table>
+<div class="callout tip"><div><strong>💡 Tip:</strong> Column names ending in <code>(PRESSURE)</code>, <code>(FLOW)</code>, <code>_Pressure</code>, or <code>_Flow</code> help the tool auto-detect correctly.</div></div>
+
+<h2>Option C: Paste Data Directly</h2>
+<ol>
+  <li>Click <strong>"Paste Text / TSV"</strong> tab</li>
+  <li>Paste your data into the text box</li>
+  <li>Click <strong>"Parse & Auto Analyze"</strong></li>
+</ol>
+
+<!-- ============ SECTION 4 ============ -->
+<h1 id="s4">4. Configuring Sites & Channels</h1>
+
+<h2>4.1 Selecting the Active Site</h2>
+<p>At the top of the <strong>Station Navigation Tabs</strong>, click any tab to focus on that station. The active station is highlighted in blue.</p>
+
+<h2>4.2 Setting Channel Type (Pressure vs Flow)</h2>
+<ol>
+  <li>Locate <strong>"Channel Type Mode"</strong> dropdown</li>
+  <li>Choose:
+    <ul>
+      <li><strong>Pressure Data (Meter Head - m)</strong> — for pressure loggers</li>
+      <li><strong>Flow Data (MNF - m³/h)</strong> — for flowmeters (unlocks MNF calculation)</li>
+    </ul>
+  </li>
+</ol>
+<div class="callout warn"><div><strong>⚠️ Important:</strong> This <strong>must be correct</strong>. If a flow channel is marked as pressure, MNF won't be calculated.</div></div>
+
+<h2>4.3 Renaming Sites (Aliases)</h2>
+<ol>
+  <li>Click <strong>"Site Names & Type"</strong> in the header</li>
+  <li>Type the station's real name</li>
+  <li>Choose the correct channel type</li>
+  <li>Click <strong>"Save & Apply"</strong></li>
+</ol>
+
+<h2>4.4 Timestamp Column</h2>
+<p>If the tool detects the wrong column as the timestamp, use the <strong>"Timestamp Column"</strong> dropdown to correct it.</p>
+
+<!-- ============ SECTION 5 ============ -->
+<h1 id="s5">5. Setting Up Analysis Rules</h1>
+
+<h2>5.1 MNF Time Window (Nocturnal Hours)</h2>
+<p>Default: <strong>01:00 – 05:00 AM</strong>. To change:</p>
+<ol>
+  <li>Find the <strong>"MNF Time Window"</strong> card</li>
+  <li>Set <strong>Start Hour</strong> and <strong>End Hour</strong></li>
+  <li>Click <strong>"Reset (1–5 AM)"</strong> to restore defaults</li>
+</ol>
+
+<h2>5.2 Normal Operational Bounds</h2>
+<table>
+  <thead><tr><th>Field</th><th>Description</th><th>Typical Values</th></tr></thead>
+  <tbody>
+    <tr><td>Min Normal</td><td>Lowest acceptable reading</td><td>12.0 m or 10.0 m³/h</td></tr>
+    <tr><td>Max Normal</td><td>Highest acceptable reading</td><td>23.0 m or 80.0 m³/h</td></tr>
+  </tbody>
+</table>
+<p><strong>How to set:</strong></p>
+<ul>
+  <li><strong>Manually:</strong> Type values</li>
+  <li><strong>Auto-fit:</strong> Click <strong>"Auto Fit Active"</strong> (recommended)</li>
+  <li><strong>Re-profile all sites:</strong> Click <strong>"Auto-Calibrate All"</strong></li>
+</ul>
+
+<h2>5.3 Outlier & Zero-Drop Filtering</h2>
+<ul>
+  <li>✅ <strong>Eliminate Zero-Drops</strong> — excludes 0 readings</li>
+  <li>✅ <strong>Eliminate Beyond Bounds</strong> — excludes out-of-range readings</li>
+</ul>
+
+<h2>5.4 Calculation Mode</h2>
+<table>
+  <thead><tr><th>Mode</th><th>What It Does</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Filtered</strong> (default)</td><td>Excludes anomalies from Min/Max/Avg calculations</td></tr>
+    <tr><td><strong>Untouched</strong></td><td>Includes everything — shows amber warning banner</td></tr>
+  </tbody>
+</table>
+
+<h2>5.5 NRW Loss Estimation</h2>
+<blockquote><p><strong>NRW Loss (m³/day) = MNF (m³/h) × 24 hours × Leakage Factor</strong></p></blockquote>
+<table>
+  <thead><tr><th>Parameter</th><th>Default</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Leakage Factor</td><td>1.0</td><td>Industry standard: 0.9–1.0</td></tr>
+    <tr><td>MNF Target (m³/h)</td><td>15.0</td><td>Your internal KPI target</td></tr>
+  </tbody>
+</table>
+
+<h2>5.6 Date & Grouping Strategy</h2>
+<ul>
+  <li><strong>Grouping:</strong> Bi-Weekly or Monthly</li>
+  <li><strong>Filter Year:</strong> Choose which year to analyze</li>
+  <li><strong>Select Month(s):</strong> Click individual month chips</li>
+</ul>
+
+<h2>5.7 Before vs After Overlay (Advanced)</h2>
+<ol>
+  <li>Check <strong>"Enable"</strong> in the Before vs After Overlay card</li>
+  <li>Set <strong>From</strong> and <strong>To</strong> dates</li>
+  <li>Chart shows a shaded reference band</li>
+</ol>
+
+<!-- ============ SECTION 6 ============ -->
+<h1 id="s6">6. Reading the Dashboard</h1>
+
+<h2>6.1 The 5 KPI Cards</h2>
+<table>
+  <thead><tr><th>Card</th><th>Meaning (Flow Site)</th><th>Meaning (Pressure Site)</th></tr></thead>
+  <tbody>
+    <tr><td>Card 1</td><td>Lowest Flow Rate</td><td>Avg Daily Minimum Head</td></tr>
+    <tr><td>Card 2</td><td><strong>Minimum Night Flow (MNF)</strong></td><td>Daytime Avg (6am–10pm)</td></tr>
+    <tr><td>Card 3</td><td>Peak Flow Rate</td><td>Avg Daily Maximum Head</td></tr>
+    <tr><td>Card 4</td><td>Abnormalities Excluded</td><td>Abnormalities Excluded</td></tr>
+    <tr><td>Card 5</td><td><strong>Estimated NRW Loss / Day (m³)</strong></td><td>N/A</td></tr>
+  </tbody>
+</table>
+
+<h2>6.2 The Executive Overview Panel</h2>
+<p>Shows <strong>all sites</strong> at a glance:</p>
+<ul>
+  <li><strong>Cards grid:</strong> Each site gets a card with min/MNF/max values and NRW loss</li>
+  <li><strong>Side-by-Side Comparison Table:</strong> Monthly comparison of all stations</li>
+</ul>
+
+<h2>6.3 The Chart</h2>
+<p>Shows the time-series for the active site (see Section 7).</p>
+
+<h2>6.4 The Anomaly Event Log</h2>
+<table>
+  <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Date / Time</td><td>When it occurred</td></tr>
+    <tr><td>Type</td><td>⚫ Zero-drop, 🔴 Surge, 🟠 Underflow</td></tr>
+    <tr><td>Value</td><td>The bad reading</td></tr>
+    <tr><td>Reason</td><td>Auto-generated explanation</td></tr>
+  </tbody>
+</table>
+
+<h2>6.5 The Summary Table</h2>
+<p>Two formats:</p>
+<ol>
+  <li><strong>1-Row Monthly Format</strong> — one row per month</li>
+  <li><strong>Detailed Bi-Weekly Table</strong> (expandable) — one row per period with remarks</li>
+</ol>
+
+<!-- ============ SECTION 7 ============ -->
+<h1 id="s7">7. Working with the Chart</h1>
+
+<h2>7.1 Switching Daily vs Periodic</h2>
+<table>
+  <thead><tr><th>Button</th><th>What It Shows</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Daily Data</strong></td><td>One point per day — best for trends</td></tr>
+    <tr><td><strong>Periodic Aggregate</strong></td><td>Bi-weekly/monthly averages — for management</td></tr>
+  </tbody>
+</table>
+
+<h2>7.2 Single Site vs Compare All Sites</h2>
+<ul>
+  <li><strong>Single Site</strong> — detailed view of active station</li>
+  <li><strong>Compare Sites</strong> — overlay all stations on one chart</li>
+</ul>
+
+<h2>7.3 Showing/Hiding Lines</h2>
+<p>Click the <strong>colored pill buttons</strong> under the chart header to toggle lines. Dimmed = hidden.</p>
+
+<h2>7.4 Applying a Rolling Average</h2>
+<ol>
+  <li>Find the <strong>"Rolling Average"</strong> dropdown</li>
+  <li>Choose None, 7-Day, 14-Day, or 30-Day</li>
+  <li>Check which metrics to smooth</li>
+</ol>
+<div class="callout tip"><div><strong>💡 Tip:</strong> A rising 7-day MNF trend = growing leak.</div></div>
+
+<h2>7.5 Date Range Filter (Daily View Only)</h2>
+<p>When in Daily Data mode, a <strong>Range</strong> dropdown appears: All Data, Last 30/60/90/180 Days.</p>
+
+<h2>7.6 Anomaly Markers</h2>
+<table>
+  <thead><tr><th>Dot Color</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>⚫ Slate</td><td>Zero-drop (0 reading)</td></tr>
+    <tr><td>🔴 Red</td><td>Surge (high spike)</td></tr>
+    <tr><td>🟠 Amber</td><td>Underflow (below baseline)</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ SECTION 8 ============ -->
+<h1 id="s8">8. Interpreting the Results</h1>
+
+<h2>8.1 Understanding the Numbers</h2>
+<table>
+  <thead><tr><th>Metric</th><th>Healthy Range</th><th>Concerning</th></tr></thead>
+  <tbody>
+    <tr><td>MNF</td><td>Below target</td><td>Above target consistently</td></tr>
+    <tr><td>MNF Trend</td><td>Flat or decreasing</td><td>Rising over weeks</td></tr>
+    <tr><td>Anomaly Count</td><td>&lt;5 per month</td><td>&gt;10 per month</td></tr>
+    <tr><td>NRW Loss</td><td>Below DMA target</td><td>Rising trend</td></tr>
+  </tbody>
+</table>
+
+<h2>8.2 Common Patterns & What They Mean</h2>
+<table>
+  <thead><tr><th>Pattern</th><th>Likely Cause</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>Rising MNF over weeks</td><td>Developing leak</td><td>Deploy leak detection team</td></tr>
+    <tr><td>Sudden MNF spike</td><td>Pipe burst</td><td>Emergency response</td></tr>
+    <tr><td>Frequent zero-drops</td><td>Meter/logger failure</td><td>Check telemetry hardware</td></tr>
+    <tr><td>High daytime pressure</td><td>PRV misconfigured</td><td>Review PRV settings</td></tr>
+  </tbody>
+</table>
+
+<div class="callout warn"><div><strong>⚠️ Important:</strong> This tool flags <strong>statistical outliers</strong>. Not every flag = a real problem. Always verify with field teams before escalating.</div></div>
+
+<!-- ============ SECTION 9 ============ -->
+<h1 id="s9">9. Exporting Reports</h1>
+
+<h2>9.1 Export Options Overview</h2>
+<table>
+  <thead><tr><th>Button</th><th>What You Get</th><th>Best For</th></tr></thead>
+  <tbody>
+    <tr><td>1-Row (.xlsx)</td><td>One row per month</td><td>Master spreadsheet</td></tr>
+    <tr><td>Daily Data (.xlsx)</td><td>One row per day</td><td>Deep statistical analysis</td></tr>
+    <tr><td>Multi-Sheet (.xlsx)</td><td>One sheet per station</td><td>Full audit report</td></tr>
+    <tr><td>Excel (Standard)</td><td>Simple 2-column table</td><td>Quick sharing</td></tr>
+    <tr><td>CSV</td><td>Plain text</td><td>Import into other tools</td></tr>
+    <tr><td>Copy Table</td><td>Clipboard</td><td>Paste into Excel</td></tr>
+    <tr><td>Export Anomaly Log</td><td>All anomalies</td><td>Investigation reports</td></tr>
+    <tr><td>Print</td><td>Print-friendly</td><td>Management briefing</td></tr>
+  </tbody>
+</table>
+
+<h2>9.2 Recommended Export Workflows</h2>
+<p><strong>For weekly NRW meeting:</strong></p>
+<ol>
+  <li>Select the month(s) you want</li>
+  <li>Click <strong>"Export 1-Row (.xlsx)"</strong></li>
+  <li>Share the file</li>
+</ol>
+
+<p><strong>For monthly NRW report:</strong></p>
+<ol>
+  <li>Ensure all months selected</li>
+  <li>Click <strong>"Multi-Sheet (.xlsx)"</strong> in Executive Overview</li>
+</ol>
+
+<p><strong>For anomaly investigation:</strong></p>
+<ol>
+  <li>Focus on station of interest</li>
+  <li>Click <strong>"Export Anomaly Log"</strong></li>
+  <li>Send to field team</li>
+</ol>
+
+<!-- ============ SECTION 10 ============ -->
+<h1 id="s10">10. Saving & Loading Your Setup</h1>
+
+<h2>10.1 What Gets Saved?</h2>
+<ul>
+  <li>Custom station aliases</li>
+  <li>Adjusted thresholds</li>
+  <li>MNF time window settings</li>
+  <li>Leakage factor and target</li>
+  <li>Dark mode preference</li>
+</ul>
+
+<h2>10.2 Saving</h2>
+<ol>
+  <li>Click <strong>"Save Settings"</strong> (green button)</li>
+  <li>Confirmation toast appears</li>
+  <li>Settings stored in browser's local storage</li>
+</ol>
+
+<h2>10.3 Loading</h2>
+<ol>
+  <li>Click <strong>"Load Settings"</strong> (amber button)</li>
+  <li>Configuration is restored</li>
+</ol>
+<div class="callout warn"><div><strong>⚠️ Important:</strong> Settings are saved <strong>per browser, per computer</strong>. If you switch computers, settings won't transfer.</div></div>
+
+<!-- ============ SECTION 11 ============ -->
+<h1 id="s11">11. Tips & Common Issues</h1>
+
+<h2>11.1 Productivity Tips</h2>
+<table>
+  <thead><tr><th>Tip</th><th>Benefit</th></tr></thead>
+  <tbody>
+    <tr><td>Bookmark the HTML file</td><td>Quick access</td></tr>
+    <tr><td>Use Chrome/Edge</td><td>Best performance</td></tr>
+    <tr><td>Use dark mode at night</td><td>Easier on eyes</td></tr>
+    <tr><td>Name stations before analysis</td><td>Professional reports</td></tr>
+    <tr><td>Save settings after changes</td><td>Don't lose work</td></tr>
+    <tr><td>Enable rolling average</td><td>Spot leak trends early</td></tr>
+  </tbody>
+</table>
+
+<h2>11.2 Common Issues & Fixes</h2>
+<table>
+  <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Channel not detected</td><td>Column name mismatch</td><td>Rename to include "Pressure" or "Flow"</td></tr>
+    <tr><td>Chart empty</td><td>Wrong dates</td><td>Check year filter and month selection</td></tr>
+    <tr><td>All values zero</td><td>Wrong timestamp column</td><td>Change Timestamp Column dropdown</td></tr>
+    <tr><td>MNF not showing</td><td>Channel set as Pressure</td><td>Change Channel Type to Flow</td></tr>
+    <tr><td>NRW Loss shows "N/A"</td><td>Site is pressure</td><td>Change to Flow channel</td></tr>
+    <tr><td>Too many anomalies</td><td>Bounds too tight</td><td>Widen or use Auto Fit</td></tr>
+    <tr><td>Settings lost</td><td>Cache cleared</td><td>Re-enter and save again</td></tr>
+  </tbody>
+</table>
+
+<h2>11.3 Data Quality Checklist</h2>
+<ul class="checklist">
+  <li>Timestamps are in chronological order</li>
+  <li>No duplicate rows</li>
+  <li>Missing values are empty (not "0" or "N/A")</li>
+  <li>Units are consistent</li>
+  <li>Timestamp format: YYYY-MM-DD HH:MM:SS</li>
+</ul>
+
+<!-- ============ SECTION 12 ============ -->
+<h1 id="s12">12. Glossary of Terms</h1>
+<table>
+  <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+  <tbody>
+    <tr><td><strong>NRW</strong></td><td>Non-Revenue Water — water produced but not billed</td></tr>
+    <tr><td><strong>MNF</strong></td><td>Minimum Night Flow — lowest flow during nocturnal hours</td></tr>
+    <tr><td><strong>DMA</strong></td><td>District Metered Area — monitored zone</td></tr>
+    <tr><td><strong>PRV</strong></td><td>Pressure Reducing
